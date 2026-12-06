@@ -228,6 +228,7 @@ jobs:
           ARTIFACT: ${{ inputs.ios_app_path }}
           IOS_SCHEME: ${{ vars.IOS_SCHEME }}   # optional repo variable, for projects with several schemes
           FRAMEWORK: ${{ inputs.framework }}   # through env, like the others: ${{ }} in run: is shell
+          RCT_NEW_ARCH_ENABLED: "1"   # the app's pods (RNAudioWorklets) refuse to install without the New Architecture
           SENTRY_DISABLE_AUTO_UPLOAD: "true"   # no Sentry token in CI: skip the source-map upload
         run: bash scripts/build/ios.sh "$APP_DIR" "$FRAMEWORK"
       - name: Encrypt .app
