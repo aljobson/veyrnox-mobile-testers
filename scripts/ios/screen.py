@@ -36,7 +36,24 @@ def walk(n, acc):
 out, nn = Path(sys.argv[1]), sys.argv[2]
 out.mkdir(parents=True, exist_ok=True)
 raw = out / f"{nn}-raw.png"
-run("xcrun", "simctl", "io", UDID, "screenshot", "--type=png", str(raw))
+# A two-screen device (iPhone Duo) has no single default display, so a plain
+# screenshot fails and writes nothing. Retry with an explicit display and show
+# the real error instead of crashing on the missing file below.
+def shoot():
+    errs = []
+    for disp in (None, "internal", "primary", "1", "2"):
+        cmd = ["xcrun", "simctl", "io", UDID, "screenshot", "--type=png"]
+        if disp:
+            cmd.append(f"--display={disp}")
+        r = subprocess.run(cmd + [str(raw)], capture_output=True, text=True, timeout=60)
+        if raw.exists() and raw.stat().st_size > 0:
+            return
+        errs.append(f"{disp or 'default'}: {(r.stderr or r.stdout).strip()[:160]}")
+    enum = subprocess.run(["xcrun", "simctl", "io", UDID, "enumerate"], capture_output=True, text=True, timeout=60)
+    sys.exit("screenshot failed on every display: " + " | ".join(errs) + "\nscreens:\n" + (enum.stdout or enum.stderr)[:600])
+
+
+shoot()
 try:
     tree = json.loads(run("axe", "describe-ui", "--udid", UDID))
 except json.JSONDecodeError:
