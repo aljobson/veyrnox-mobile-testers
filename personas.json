@@ -232,5 +232,23 @@
     "locale": "en-US",
     "geo": [40.7128, -74.006],
     "device": {"simulator": "iPad Pro 13-inch (M5)", "ios": 26, "text_size": "medium", "theme": "dark"}
+  },
+  {
+    "id": "kai",
+    "platform": "ios",
+    "profile": "Developer, 33, on the newest iPhone 18 Pro with the default text size.",
+    "goal": "Move through the signed-out screens like a new user and notice anything that looks off on the newest iPhone.",
+    "locale": "en-US",
+    "geo": [37.7749, -122.4194],
+    "device": {"simulator": "iPhone 18 Pro", "ios": 27, "text_size": "medium", "theme": "dark"}
+  },
+  {
+    "id": "mira",
+    "platform": "ios",
+    "profile": "Product manager, 35, on the new iPhone Duo (two-screen foldable), default text size.",
+    "goal": "Move through the signed-out screens like a new user and notice anything that breaks on the Duo's screen shape.",
+    "locale": "en-GB",
+    "geo": [51.5074, -0.1278],
+    "device": {"simulator": "iPhone Duo", "ios": 27, "text_size": "medium", "theme": "light"}
   }
 ]
