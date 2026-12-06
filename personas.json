@@ -214,5 +214,23 @@
     "locale": "en-IN",
     "geo": [12.9716, 77.5946],
     "device": {"name": "Galaxy S24, Chrome (Chromium)", "emulate": "Galaxy S24", "theme": "light", "increase_contrast": true}
+  },
+  {
+    "id": "ava",
+    "platform": "ios",
+    "profile": "Designer, 29, on the newest iPhone with the default text size, expects everything to feel native.",
+    "goal": "Move through the signed-out screens like a new user and notice anything that looks off on the newest screen shape.",
+    "locale": "en-GB",
+    "geo": [51.5074, -0.1278],
+    "device": {"simulator": "iPhone 17 Pro", "ios": 26, "text_size": "medium", "theme": "light"}
+  },
+  {
+    "id": "leo",
+    "platform": "ios",
+    "profile": "Photographer, 37, on a large iPad Pro with the default text size.",
+    "goal": "Move through the signed-out screens like a new user and notice anything stretched or wasted on a large screen.",
+    "locale": "en-US",
+    "geo": [40.7128, -74.006],
+    "device": {"simulator": "iPad Pro 13-inch (M5)", "ios": 26, "text_size": "medium", "theme": "dark"}
   }
 ]
